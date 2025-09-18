@@ -1,0 +1,116 @@
+:root{
+  --pink-1:#ffdee9;
+  --pink-2:#ff9ccf;
+  --accent:#ff66b2;
+  --text:#330032;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#__next{height:100%}
+body{
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(135deg,var(--pink-1), #ffdff0);
+  color:var(--text);
+}
+.container{max-width:900px;margin:36px auto;padding:24px}
+.title-page{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.card{background:rgba(255,255,255,0.85);border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.btn{background:var(--accent);color:white;border:none;padding:12px 18px;border-radius:12px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.hearts-bg{position:fixed;inset:0;pointer-events:none;opacity:0.22;z-index:0}
+/* repeating heart pattern using a small SVG data-URI */
+.hearts-bg::before{
+  content:'';
+  position:absolute;inset:0;
+  background-color:transparent;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ff6aa6' d='M12 21s-6.716-4.35-9.25-6.912C-1.013 8.605 4.5 4 7.5 6.5 9 8 12 11 12 11s3-3 4.5-4.5C19.5 4 25.014 8.605 21.25 14.088 18.716 16.65 12 21 12 21z'/></svg>");
+  background-repeat: repeat; background-size:72px 72px; opacity:0.12; transform:translateZ(0);
+}
+
+/* make cards sit above hearts */
+.card{position:relative;z-index:2}
+.question-input{display:flex;gap:8px;margin-top:12px;width:100%;max-width:720px}
+.question-input input, input[type=text], textarea{flex:1;padding:14px;border-radius:14px;border:1px solid #ffd7ec;font-size:16px;background:linear-gradient(180deg,#fff,#fffefc)}
+
+/* centered stage container for question/answer screens */
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+.collect-stage{min-height:220px}
+.stage .question-input{width:100%}
+
+.btn{background:linear-gradient(90deg,var(--accent),#ff3a8f);box-shadow:0 6px 14px rgba(255,105,170,0.18)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+
+/* slightly larger headline */
+h1{font-weight:700;color:var(--text)}
+
+.players{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.player-pill{background:linear-gradient(90deg,#fff,#ffeaf4);padding:8px 12px;border-radius:999px;border:1px solid #ffd1ea;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.end-btn{background:#ff4d8a;color:white;padding:8px 12px;border-radius:8px;border:none}
+.questions{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.question-item{background:#fff0f6;padding:12px;border-radius:10px;border:1px solid #ffd7ec}
+.status{margin-top:8px;color:#7a2b4a}
+
+/* submission badges */
+.badge{background:var(--accent);color:white;padding:4px 8px;border-radius:999px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.badge.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,100,160,0.25)}
+.player-row{display:flex;align-items:center;gap:8px}
+
+/* little pop animation */
+@keyframes pop {
+  0%{transform:scale(0.9);opacity:0.6}
+  50%{transform:scale(1.08);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+.pop { animation: pop 260ms ease; }
+
+/* iPhone-specific baseline adjustments */
+@media (max-width:420px){
+  body{background: linear-gradient(135deg,var(--pink-1), #ffeaf2);}
+  .title-page h1{font-size:32px}
+  .card{padding:14px}
+  .btn{padding:12px 14px;border-radius:12px}
+  .badge{font-size:13px;padding:6px 10px}
+}
+
+@media (min-width:421px) and (max-width:920px){
+  .container{max-width:650px}
+}
+
+/* Mobile-first adjustments */
+@media (max-width: 480px){
+  .container{padding:16px;margin:18px auto}
+  .card{padding:16px;border-radius:14px}
+  .btn{padding:12px 14px;font-size:16px;border-radius:12px}
+  .player-pill{padding:6px 10px;font-size:14px}
+  .players{flex-direction:row;align-items:flex-start;gap:8px}
+  h2{font-size:18px}
+}
+
+@media (min-width: 481px) and (max-width: 1024px){
+  .container{max-width:720px}
+}
+
+/* Decorative floating hearts at the bottom of the index page */
+.bottom-hearts{position:fixed;left:0;right:0;bottom:0;height:120px;pointer-events:none;z-index:1}
+.bottom-heart{position:absolute;display:block;background-repeat:no-repeat;background-size:contain;transform-origin:center center;opacity:0.95;border-radius:50%;}
+/* small heart using inline SVG as background via data URI */
+.bottom-heart{background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ff4d8a' d='M12 21s-6.716-4.35-9.25-6.912C-1.013 8.605 4.5 4 7.5 6.5 9 8 12 11 12 11s3-3 4.5-4.5C19.5 4 25.014 8.605 21.25 14.088 18.716 16.65 12 21 12 21z'/></svg>");}
+.bottom-heart{animation: floatUp 5s ease-in-out infinite;}
+@keyframes floatUp{
+  0%{transform: translateY(0) scale(0.95);opacity:0.9}
+  50%{transform: translateY(-18px) scale(1.05);opacity:1}
+  100%{transform: translateY(0) scale(0.95);opacity:0.9}
+}
+/* Decorative floating hearts (global) */
+.global-hearts{position:fixed;left:0;right:0;bottom:0;height:140px;pointer-events:none;z-index:1}
+.bottom-heart{position:absolute;display:block;background-repeat:no-repeat;background-size:contain;transform-origin:center center;opacity:0.98;border-radius:50%;filter:drop-shadow(0 2px 6px rgba(255,50,120,0.12));}
+/* improved heart SVG shape (more classic symmetric heart) */
+.bottom-heart{background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ff4d8a' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>");}
+.bottom-heart{animation: floatUp 5s ease-in-out infinite;}
+@keyframes floatUp{
+  0%{transform: translateY(0) scale(0.96);opacity:0.92}
+  50%{transform: translateY(-16px) scale(1.08);opacity:1}
+  100%{transform: translateY(0) scale(0.96);opacity:0.92}
+}
+
